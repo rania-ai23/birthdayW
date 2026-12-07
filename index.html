@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday, Walid ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="sparkles" aria-hidden="true"></div>
+
+    <!-- MUSIC -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle music">
+        ♫ <span>Music</span>
+    </button>
+
+    <audio id="bgMusic" autoplay loop preload="auto">
+      <source src="photos/happy-birthday.mp3" type="audio/mpeg">
+</audio>
+
+    <main>
+
+        <!-- WELCOME SCREEN -->
+        <section class="screen hero active" id="welcome">
+
+            <div class="hero-card">
+
+                <p class="eyebrow">A little world made just for you</p>
+
+                <div class="ornament">✦ ♡ ✦</div>
+
+                <h1>
+                    Happy Birthday
+                    <br>
+                    <span>my Walid</span>
+                </h1>
+
+                <p class="hero-copy">
+                   Made with all my heart.
+                </p>
+
+                <div class="seal">R <span>&</span> W</div>
+
+                <button class="primary-btn" id="startBtn">
+                    Begin our love game <span>♡</span>
+                </button>
+
+                <p class="tiny">Made with love, by Rania</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ SCREEN -->
+        <section class="screen" id="quizScreen">
+
+            <div class="section-head">
+
+                <h2>
+                    Do you remember,
+                    <em>my love?</em>
+                </h2>
+
+                <p>
+                    Choose your answer… and see if you got it right!
+                </p>
+
+            </div>
+
+            <div class="quiz-card">
+
+                <div class="quiz-top">
+
+                    <span id="questionCount">Question 1 / 5</span>
+
+                    <span class="score">
+                        ♡ <b id="score">0</b> points
+                    </span>
+
+                </div>
+
+                <div class="progress">
+                    <div id="progressFill"></div>
+                </div>
+
+                <div class="date-badge" id="dateBadge">
+                    Our little date
+                </div>
+
+                <h3 id="questionText"></h3>
+
+                <div class="answers" id="answers"></div>
+
+                <div class="feedback" id="feedback" aria-live="polite"></div>
+
+                <button class="primary-btn next-btn" id="nextBtn" disabled>
+                    Next question <span>→</span>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOVE BUTTON GAME -->
+        <section class="screen" id="loveButtonScreen">
+
+            <div class="section-head">
+
+                <h2>
+                    Who loves the other
+                    <em>more?</em>
+                </h2>
+
+                <p>
+                    Be honest, Walid… choose wisely 😌
+                </p>
+
+            </div>
+
+            <div class="love-game" id="loveGame">
+
+                <button class="love-choice" id="raniaChoice">
+                    Rania loves Walid more ♡
+                </button>
+
+                <button class="love-choice runaway" id="walidChoice">
+                    Walid loves Rania more ♡
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- FUNNY CHALLENGES -->
+        <section class="screen" id="challengeScreen">
+
+            <div class="section-head">
+
+                <h2>
+                    Funny little
+                    <em>challenges</em>
+                </h2>
+
+                <p>
+                    Complete a mission to unlock the next one!
+                </p>
+
+            </div>
+
+            <div class="challenge-card">
+
+                <div class="challenge-number" id="challengeNumber">
+                    MISSION 01
+                </div>
+
+                <div class="challenge-icon" id="challengeIcon">
+                    💋
+                </div>
+
+                <h3 id="challengeText"></h3>
+
+                <p class="challenge-note">
+                    No cheating… Rania is watching 😉
+                </p>
+
+                <button class="primary-btn" id="completeChallenge">
+                    Mission completed! <span>♡</span>
+                </button>
+
+            </div>
+
+            <div class="challenge-dots" id="challengeDots"></div>
+
+        </section>
+
+
+        <!-- PHOTO GALLERY -->
+        <section class="screen" id="galleryScreen">
+
+            <div class="section-head">
+
+                <h2>
+                    A little album of
+                    <em>us</em>
+                </h2>
+                
+            </div>
+
+            <div class="gallery">
+
+                <figure>
+                    <img src="photos/photo1.png"
+                         alt="Our memory 1"
+                         onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=900&q=80'">
+                    <figcaption>Our Beautiful Beginning ❤️</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="photos/photo2.png"
+                         alt="Our memory 2"
+                         onerror="this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80'">
+                    <figcaption>The First Step Towards Forever 🤍</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="photos/photo3.png"
+                         alt="Our memory 3"
+                         onerror="this.src='https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=900&q=80'">
+                    <figcaption>We Became One Family ♡ In the Name of Allah, We Began Our Love Story😘</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="photos/photo4.png"
+                         alt="Our memory 4"
+                         onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80'">
+                    <figcaption>Celebrating Our Love Story 💍🌹</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="photos/photo5.png"
+                         alt="Our memory 5"
+                         onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80'">
+                    <figcaption>The Promise of Forever & Always 💍❤️</figcaption>
+                </figure>
+
+                <figure>
+                    <img src="photos/photo6.png"
+                         alt="Our memory 6"
+                         onerror="this.src='https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80'">
+                    <figcaption>Our Little Preview of Forever… 2027🥰🥹🤍</figcaption>
+                </figure>
+
+            </div>
+
+            <button class="primary-btn" id="toLetter">
+                Open your final surprise <span>♡</span>
+            </button>
+
+        </section>
+
+
+        <!-- FINAL LOVE LETTER -->
+        <section class="screen final-screen" id="letterScreen">
+
+            <div class="letter">
+
+                <div class="letter-flower">✿</div>
+
+                <p class="eyebrow">The last little surprise</p>
+
+                <h2>
+                    To my husband,
+                    <br>
+                    <em>my Walid</em>
+                </h2>
+
+                <div class="letter-body">
+
+                    <p>
+                        From our first conversation on
+                        <strong>November 3, 2024</strong>,
+                        to our first day together🌹, our first outing,
+                        and finally our wedding 💍 on
+                        <strong>April 2, 2026</strong>…
+                        every date became a beautiful page in our story🌹🤍.
+                    </p>
+
+                    <p>
+                        You are my favorite person 🥰, my happiness,
+                        and one of the most precious gifts life has given me.
+                    </p>
+
+                    <p>
+                        And even if this game says that I love you more…😉
+                        I hope you know that my love for you has no finish line.
+                        I choose you, in every little moment,
+                        today and always 🤍.
+                    </p>
+
+                    <p> 
+                        Happy Birthday my love Walidou ❤️🎂 I wish I could be with you right now,
+                        holding you close and celebrating this special day together. 
+                        I hope I could make you smile and make this day unforgettable 🎁. 
+                        Until we celebrate side by side, know that my heart is always with you.
+                        I love you! ❤️
+                    </p>
+
+                    <p class="signature">
+                        Forever yours,
+                        <br>
+                        <span>Rania ♡</span>
+                    </p>
+
+                </div>
+
+                <div class="final-heart">♥</div>
+
+                <h3 class="birthday-end">
+                    🎉🎊Happy Birthday, my love!🎊🎉
+                </h3>
+
+                <p class="end-note">
+                    May all your wishes come true.
+                    I love you endlessly.
+                </p>
+
+                <button class="secondary-btn" id="replayBtn">
+                    Play our game again ↻
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
