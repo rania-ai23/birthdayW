@@ -4,11 +4,11 @@ const questions = [
     {
         q: "When was our first day together?",
         answers: [
-            "18 November 2024",
+            "31 December 2025",
             "3 November 2024",
-            "31 December 2025"
+            "18 November 2024"
         ],
-        correct: 0,
+        correct: 2,
         yes: "Of course! Our first day together ❤️",
         no: "Not quite, my love… remember our special date!"
     },
@@ -40,11 +40,11 @@ const questions = [
     {
         q: "What happened on 8 January 2026?",
         answers: [
-            "Our first photo",
+            "Our wedding",
             "Our first conversation",
-            "Our wedding"
+            "Our first photo"
         ],
-        correct: 0,
+        correct: 2,
         yes: "Exactly! Our first photo ✨",
         no: "Not this one! It was our first photo."
     },
@@ -52,11 +52,11 @@ const questions = [
     {
         q: "When did we get married?",
         answers: [
-            "8 January 2026",
             "2 April 2026",
+            "8 January 2026",
             "31 December 2025"
         ],
-        correct: 1,
+        correct: 0,
         yes: "Our Marriage Contract day! The most beautiful YES 💍",
         no: "How could you forget Our Marriage Contract date? 😘"
     }
@@ -247,75 +247,90 @@ $("nextBtn").onclick = () => {
 };
 
 
+
 // ==========================================
 // 7. WALID'S RUNAWAY BUTTON 😂
 // ==========================================
 
 const runaway = $("walidChoice");
-
+const raniaButton = $("raniaChoice");
 const loveArea = $("loveGame");
-
 
 function moveButton() {
 
     const area = loveArea.getBoundingClientRect();
+    const rania = raniaButton.getBoundingClientRect();
+
+    runaway.style.position = "absolute";
 
     const btnWidth = runaway.offsetWidth;
     const btnHeight = runaway.offsetHeight;
 
-    const maxX = Math.max(0, area.width - btnWidth);
-    const maxY = Math.max(0, area.height - btnHeight);
+    const maxX = Math.max(0, loveArea.clientWidth - btnWidth);
+    const maxY = Math.max(0, loveArea.clientHeight - btnHeight);
 
-    // Random position inside the love-game area
-    let randomX = Math.random() * maxX;
-    let randomY = Math.random() * maxY;
+    let randomX = 0;
+    let randomY = 0;
 
-    runaway.style.position = "absolute";
+    let attempts = 0;
+    let validPosition = false;
+
+    while (attempts < 150 && !validPosition) {
+
+        randomX = Math.random() * maxX;
+        randomY = Math.random() * maxY;
+
+        const buttonRect = {
+            left: area.left + randomX,
+            right: area.left + randomX + btnWidth,
+            top: area.top + randomY,
+            bottom: area.top + randomY + btnHeight
+        };
+
+        const overlaps =
+            buttonRect.left < rania.right + 15 &&
+            buttonRect.right > rania.left - 15 &&
+            buttonRect.top < rania.bottom + 15 &&
+            buttonRect.bottom > rania.top - 15;
+
+        if (!overlaps) {
+            validPosition = true;
+        }
+
+        attempts++;
+    }
 
     runaway.style.left = randomX + "px";
     runaway.style.top = randomY + "px";
-
 }
 
+// Desktop: escape when mouse approaches
+runaway.addEventListener("mouseenter", moveButton);
 
-// Escape when the mouse approaches
-runaway.addEventListener("mouseenter", () => {
-
-    moveButton();
-
-});
-
-
-// Escape when someone tries to touch it
+// Mobile and touchscreen: escape when touched
 runaway.addEventListener("pointerdown", (event) => {
 
-    event.preventDefault();
-
-    moveButton();
+    if (event.pointerType === "touch") {
+        event.preventDefault();
+        moveButton();
+    }
 
 });
 
-
-// Never allow a click
+// Prevent clicking the runaway button
 runaway.addEventListener("click", (event) => {
-
     event.preventDefault();
-
+    event.stopPropagation();
     moveButton();
-
 });
 
-
-// Reset button position when restarting
+// Reset button
 function resetRunawayButton() {
 
     runaway.style.position = "relative";
-
-    runaway.style.left = "";
-    runaway.style.top = "";
-
+    runaway.style.left = "0px";
+    runaway.style.top = "0px";
 }
-
 
 // ==========================================
 // 8. RANIA'S BUTTON ❤️
